@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết hóa đơn</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e9f5ff, #ffffff);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+        }
+
+        .invoice-card {
+            max-width: 600px;
+            margin: 50px auto;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .invoice-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .invoice-header {
+            background: linear-gradient(90deg, #0d6efd, #2b83f6);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .invoice-header h2 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .invoice-body {
+            background-color: #fff;
+            padding: 30px;
+        }
+
+        .invoice-body p {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .invoice-footer {
+            background-color: #f8f9fa;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+            transition: 0.2s;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .text-danger {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="invoice-card">
+    <div class="invoice-header">
+        <h2>🔎 Chi tiết hóa đơn</h2>
+        <span class="badge bg-light text-dark mt-2" th:text="'Mã hóa đơn: ' + ${invoice.id}"></span>
+    </div>
+
+    <div class="invoice-body">
+        <p><strong>👤 Tên khách hàng:</strong> <span th:text="${invoice.tenNguoiDung}"></span></p>
+        <p><strong>📞 Số điện thoại:</strong> <span th:text="${invoice.soDienThoai}"></span></p>
+        <p><strong>📧 Email:</strong> <span th:text="${invoice.email}"></span></p>
+        <p><strong>📅 Ngày tạo:</strong> <span th:text="${#temporals.format(invoice.ngayTao, 'dd/MM/yyyy')}"></span></p>
+        <p><strong>💰 Tổng tiền:</strong>
+            <span class="text-danger" th:text="${#numbers.formatDecimal(invoice.tongTien,0,'COMMA',0,'POINT')} + ' đ'"></span>
+        </p>
+    </div>
+
+    <div class="invoice-footer">
+        <a href="/invoice/list" class="btn btn-outline-secondary">⬅ Quay lại</a>
+        <a th:href="@{/invoice/export/{id}(id=${invoice.id})}" class="btn btn-success">📄 Xuất PDF</a>
+    </div>
+</div>
+
+</body>
+</html>
